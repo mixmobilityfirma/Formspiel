@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formspiel — Designagentur Berlin</title>
+  <meta name="description" content="Formspiel ist eine Designagentur aus Berlin. Wir erstellen Logos, Websites und ganzheitliche Markenidentitäten.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --cream: #F4F1EB;
+      --cream-dark: #E8E4DA;
+      --ink: #111110;
+      --accent: #CF4A25;
+      --muted: #7A7065;
+      --surface-dark: #1C1B19;
+      --process-bg: #EDEAE2;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--cream);
+      color: var(--ink);
+      font-family: 'Syne', sans-serif;
+      cursor: none;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Custom Cursor ── */
+    .cursor {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+      mix-blend-mode: multiply;
+    }
+    .cursor-ring {
+      position: fixed;
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: width 0.35s ease, height 0.35s ease, opacity 0.3s ease;
+      opacity: 0.35;
+    }
+    body.hovering .cursor  { width: 48px; height: 48px; opacity: 0.12; }
+    body.hovering .cursor-ring { opacity: 0; }
+
+    /* ── Focus Styles ── */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* ── Typography ── */
+    .font-display { font-family: 'Fraunces', serif; }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed;
+      top: 1.25rem;
+      left: 1.25rem;
+      right: 1.25rem;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.875rem 1.5rem;
+      background: rgba(244, 241, 235, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(17, 17, 16, 0.1);
+    }
+    .nav-logo {
+      font-family: 'Fraunces', serif;
+      font-size: 1.125rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.25rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cream);
+      background: var(--ink);
+      padding: 0.625rem 1.375rem;
+      text-decoration: none;
+      transition: background 0.25s;
+      cursor: pointer;
+    }
+    .nav-cta:hover { background: var(--accent); }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 55fr 45fr;
+      padding-top: 5.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 5rem 3rem 5rem 4.5rem;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 2rem;
+      height: 1px;
+      background: var(--accent);
+    }
+    .hero-headline {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(4rem, 7.5vw, 7.5rem);
+      font-weight: 900;
+      line-height: 0.92;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+      margin-bottom: 2.25rem;
+    }
+    .hero-headline em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero-sub {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--muted);
+      max-width: 40ch;
+      margin-bottom: 3rem;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    /* ── Buttons ── */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--ink);
+      color: var(--cream);
+      font-family: 'Syne', sans-serif;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 1rem 2rem;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--accent);
+      transform: translateX(-101%);
+      transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+      z-index: 0;
+    }
+    .btn-primary:hover::after { transform: translateX(0); }
+    .btn-primary span, .btn-primary svg { position: relative; z-index: 1; }
+    .btn-ghost {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: color 0.2s, gap 0.2s;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { color: var(--ink); gap: 0.875rem; }
+
+    /* ── Hero Right ── */
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg-letter {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Fraunces', serif;
+      font-size: 38vw;
+      font-weight: 900;
+      color: rgba(17, 17, 16, 0.038);
+      line-height: 1;
+      user-select: none;
+      letter-spacing: -0.05em;
+      pointer-events: none;
+    }
+    .hero-shape-circle {
+      position: absolute;
+      top: 14%;
+      right: 8%;
+      width: 46%;
+      aspect-ratio: 1;
+      background: var(--surface-dark);
+      border-radius: 50%;
+      animation: float-up 9s ease-in-out infinite;
+    }
+    .hero-shape-rect {
+      position: absolute;
+      bottom: 8%;
+      left: 4%;
+      width: 28%;
+      height: 40%;
+      background: var(--accent);
+      animation: float-up 11s ease-in-out infinite reverse;
+    }
+    .hero-shape-square {
+      position: absolute;
+      top: 52%;
+      right: 6%;
+      width: 18%;
+      aspect-ratio: 1;
+      border: 2px solid var(--ink);
+      transform: rotate(45deg);
+      animation: spin-slow 22s linear infinite;
+    }
+    @keyframes float-up {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-22px); }
+    }
+    @keyframes spin-slow {
+      from { transform: rotate(45deg); }
+      to { transform: rotate(405deg); }
+    }
+
+    /* ── Marquee ── */
+    .marquee-wrap {
+      background: var(--ink);
+      padding: 1.125rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .marquee-track {
+      display: inline-flex;
+      gap: 3rem;
+      animation: marquee 28s linear infinite;
+    }
+    .marquee-item {
+      font-family: 'Fraunces', serif;
+      font-size: 1rem;
+      font-style: italic;
+      color: rgba(244,241,235,0.65);
+      display: inline-flex;
+      align-items: center;
+      gap: 2.5rem;
+    }
+    .marquee-item::after {
+      content: '◆';
+      color: var(--accent);
+      font-style: normal;
+      font-size: 0.45rem;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ── Section Layout ── */
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.875rem;
+      display: block;
+    }
+    .section-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2.5rem, 4.5vw, 4rem);
+      font-weight: 900;
+      line-height: 1.0;
+      letter-spacing: -0.025em;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 5rem;
+      gap: 2rem;
+    }
+    .section-desc {
+      max-width: 34ch;
+      font-size: 0.9375rem;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+
+    /* ── Services ── */
+    .services {
+      padding: 8rem 4.5rem;
+    }
+    .services-grid {
+      border-top: 1px solid rgba(17,17,16,0.12);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .service-card {
+      padding: 3rem 2.5rem 3rem;
+      border-right: 1px solid rgba(17,17,16,0.12);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .service-card:last-child { border-right: none; }
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.45s cubic-bezier(0.4,0,0.2,1);
+    }
+    .service-card:hover::after { transform: scaleX(1); }
+    .service-card:hover { background: rgba(17,17,16,0.025); }
+    .service-num {
+      font-family: 'Fraunces', serif;
+      font-size: 0.8125rem;
+      font-style: italic;
+      color: var(--muted);
+      margin-bottom: 2.25rem;
+      display: block;
+    }
+    .service-icon-wrap {
+      width: 2.75rem;
+      height: 2.75rem;
+      margin-bottom: 1.75rem;
+    }
+    .service-name {
+      font-family: 'Fraunces', serif;
+      font-size: 1.875rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      margin-bottom: 1.125rem;
+    }
+    .service-text {
+      font-size: 0.875rem;
+      line-height: 1.8;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+    .service-link {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: gap 0.2s, color 0.2s;
+      cursor: pointer;
+    }
+    .service-link:hover { gap: 0.875rem; color: var(--accent); }
+
+    /* ── Portfolio ── */
+    .portfolio {
+      padding: 8rem 4.5rem;
+      background: var(--surface-dark);
+    }
+    .portfolio .section-label,
+    .portfolio .section-title { color: var(--cream); }
+    .portfolio .section-desc { color: rgba(244,241,235,0.45); }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.25rem;
+      margin-top: 4.5rem;
+    }
+    .p-item { position: relative; overflow: hidden; cursor: pointer; }
+    .p-item:nth-child(1) { grid-column: span 7; }
+    .p-item:nth-child(2) { grid-column: span 5; }
+    .p-item:nth-child(3) { grid-column: span 4; }
+    .p-item:nth-child(4) { grid-column: span 8; }
+    .p-thumb {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fraunces', serif;
+      font-weight: 900;
+      font-size: 6rem;
+      transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+      line-height: 1;
+    }
+    .p-item:nth-child(1) .p-thumb,
+    .p-item:nth-child(3) .p-thumb,
+    .p-item:nth-child(4) .p-thumb { aspect-ratio: 16/10; }
+    .p-item:nth-child(2) .p-thumb { aspect-ratio: 4/5; }
+    .p-item:hover .p-thumb { transform: scale(1.05); }
+    .c1 { background: #C8523A; color: rgba(244,221,214,0.8); }
+    .c2 { background: #2D4A3E; color: rgba(184,212,204,0.8); }
+    .c3 { background: #4A3D6B; color: rgba(200,192,220,0.8); }
+    .c4 { background: #6B4C2A; color: rgba(234,224,208,0.8); }
+    .p-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(11,11,10,0.88);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 2rem;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .p-item:hover .p-overlay { opacity: 1; }
+    .p-cat {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .p-title {
+      font-family: 'Fraunces', serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--cream);
+      line-height: 1.1;
+    }
+
+    /* ── Stats ── */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid rgba(17,17,16,0.1);
+      border-bottom: 1px solid rgba(17,17,16,0.1);
+    }
+    .stat-item {
+      padding: 4rem 3rem;
+      text-align: center;
+      border-right: 1px solid rgba(17,17,16,0.1);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(3.25rem, 5.5vw, 5rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      margin-bottom: 0.625rem;
+    }
+    .stat-num sup { color: var(--accent); font-size: 0.55em; vertical-align: super; }
+    .stat-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── About ── */
+    .about {
+      padding: 8rem 4.5rem;
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 6rem;
+      align-items: center;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-main-img {
+      width: 78%;
+      aspect-ratio: 3/4;
+      background: var(--cream-dark);
+      position: relative;
+      z-index: 2;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .about-accent-block {
+      position: absolute;
+      bottom: -2.5rem;
+      right: 0;
+      width: 54%;
+      height: 54%;
+      background: var(--accent);
+      z-index: 1;
+    }
+    .about-year-badge {
+      position: absolute;
+      top: 2.5rem;
+      right: -0.5rem;
+      background: var(--ink);
+      color: var(--cream);
+      font-family: 'Fraunces', serif;
+      font-size: 0.8125rem;
+      font-style: italic;
+      padding: 0.75rem 1.25rem;
+      z-index: 3;
+    }
+    .about-quote {
+      font-family: 'Fraunces', serif;
+      font-size: 1.25rem;
+      font-style: italic;
+      line-height: 1.55;
+      color: var(--ink);
+      padding-left: 1.5rem;
+      border-left: 3px solid var(--accent);
+      margin: 2.25rem 0;
+    }
+    .about-text {
+      font-size: 0.9375rem;
+      line-height: 1.8;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    /* ── Process ── */
+    .process {
+      padding: 8rem 4.5rem;
+      background: var(--process-bg);
+    }
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      margin-top: 5rem;
+      position: relative;
+    }
+    .process-grid::after {
+      content: '';
+      position: absolute;
+      top: 2rem;
+      left: 3%;
+      right: 3%;
+      height: 1px;
+      background: rgba(17,17,16,0.1);
+    }
+    .process-step { position: relative; padding-top: 1rem; }
+    .process-dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      background: var(--accent);
+      border-radius: 50%;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+    .process-step-num {
+      font-family: 'Fraunces', serif;
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: rgba(17,17,16,0.06);
+      line-height: 1;
+      margin-bottom: 0.75rem;
+    }
+    .process-step-name {
+      font-family: 'Fraunces', serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+    .process-step-text {
+      font-size: 0.875rem;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    /* ── Testimonial ── */
+    .testimonial {
+      padding: 6rem 4.5rem;
+      background: var(--cream);
+      border-top: 1px solid rgba(17,17,16,0.08);
+      border-bottom: 1px solid rgba(17,17,16,0.08);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .t-quote {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-style: italic;
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .t-quote::before { content: '\201E'; color: var(--accent); }
+    .t-quote::after  { content: '\201C'; color: var(--accent); }
+    .t-author { margin-top: 1.5rem; display: flex; align-items: center; gap: 1rem; }
+    .t-avatar {
+      width: 2.75rem;
+      height: 2.75rem;
+      background: var(--surface-dark);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fraunces', serif;
+      font-size: 1rem;
+      color: var(--cream);
+      font-weight: 700;
+    }
+    .t-name { font-weight: 700; font-size: 0.9375rem; }
+    .t-role { font-size: 0.8rem; color: var(--muted); }
+    .t-right {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      border-left: 1px solid rgba(17,17,16,0.1);
+      padding-left: 4rem;
+    }
+    .t-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+      display: block;
+    }
+    .t-tagline {
+      font-family: 'Fraunces', serif;
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+    }
+    .t-body {
+      font-size: 0.9rem;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+
+    /* ── CTA ── */
+    .cta {
+      padding: 10rem 4.5rem;
+      background: var(--surface-dark);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-bg-letter {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fraunces', serif;
+      font-size: 32vw;
+      font-weight: 900;
+      color: rgba(255,255,255,0.022);
+      user-select: none;
+      pointer-events: none;
+    }
+    .cta-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.75rem;
+      display: block;
+      position: relative;
+      z-index: 1;
+    }
+    .cta-headline {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(3rem, 7vw, 6.5rem);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.035em;
+      color: var(--cream);
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+    .cta-headline em { font-style: italic; color: var(--accent); }
+    .cta-body {
+      font-size: 1rem;
+      color: rgba(244,241,235,0.45);
+      margin-bottom: 3.25rem;
+      position: relative;
+      z-index: 1;
+    }
+    .cta-email {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.875rem;
+      background: var(--accent);
+      color: var(--cream);
+      font-family: 'Syne', sans-serif;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 1.25rem 2.75rem;
+      text-decoration: none;
+      position: relative;
+      z-index: 1;
+      cursor: pointer;
+      transition: background 0.25s;
+    }
+    .cta-email:hover { background: #E05A35; }
+
+    /* ── Footer ── */
+    footer {
+      background: #0C0C0B;
+      padding: 5rem 4.5rem 3rem;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2.5fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 4rem;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      margin-bottom: 2.5rem;
+    }
+    .footer-brand {
+      font-family: 'Fraunces', serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--cream);
+      letter-spacing: -0.025em;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .footer-tagline {
+      font-size: 0.875rem;
+      line-height: 1.7;
+      color: rgba(244,241,235,0.35);
+      max-width: 28ch;
+    }
+    .footer-col h4 {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(244,241,235,0.3);
+      margin-bottom: 1.5rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.875rem; }
+    .footer-col ul a {
+      font-size: 0.875rem;
+      color: rgba(244,241,235,0.55);
+      text-decoration: none;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+    .footer-col ul a:hover { color: var(--cream); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .footer-copy {
+      font-size: 0.75rem;
+      color: rgba(244,241,235,0.2);
+    }
+
+    /* ── Pricing ── */
+    .pricing {
+      padding: 8rem 4.5rem;
+      background: var(--cream);
+    }
+    .pricing-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    .pricing-header .section-sub {
+      margin: 0.875rem auto 0;
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+    .pricing-card {
+      background: var(--white, #FDFCFA);
+      border: 1px solid rgba(17,17,16,0.1);
+      box-shadow: 0 4px 32px rgba(17,17,16,0.06);
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .pricing-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 48px rgba(17,17,16,0.1);
+    }
+    .pricing-card.featured {
+      background: var(--surface-dark);
+      border-color: var(--surface-dark);
+      transform: translateY(-8px);
+      box-shadow: 0 16px 64px rgba(17,17,16,0.18);
+    }
+    .pricing-card.featured:hover {
+      transform: translateY(-12px);
+    }
+    .pricing-badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(207,74,37,0.12);
+      padding: 0.3rem 0.75rem;
+      margin-bottom: 1.5rem;
+      align-self: flex-start;
+    }
+    .pricing-card.featured .pricing-badge {
+      color: var(--accent);
+      background: rgba(207,74,37,0.2);
+    }
+    .pricing-name {
+      font-family: 'Fraunces', serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+    .pricing-card.featured .pricing-name { color: var(--cream); }
+    .pricing-desc {
+      font-size: 0.875rem;
+      line-height: 1.65;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+    .pricing-card.featured .pricing-desc { color: rgba(244,241,235,0.55); }
+    .pricing-price {
+      font-family: 'Fraunces', serif;
+      font-size: 3.5rem;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-bottom: 0.375rem;
+    }
+    .pricing-card.featured .pricing-price { color: var(--cream); }
+    .pricing-price sup {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      vertical-align: super;
+      margin-right: 0.1em;
+    }
+    .pricing-from {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+    .pricing-card.featured .pricing-from { color: rgba(244,241,235,0.4); }
+    .pricing-divider {
+      width: 100%;
+      height: 1px;
+      background: rgba(17,17,16,0.08);
+      margin-bottom: 1.75rem;
+    }
+    .pricing-card.featured .pricing-divider { background: rgba(244,241,235,0.1); }
+    .pricing-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+      flex: 1;
+      margin-bottom: 2rem;
+    }
+    .pricing-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.875rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .pricing-card.featured .pricing-feature { color: rgba(244,241,235,0.65); }
+    .pricing-check {
+      width: 1rem;
+      height: 1rem;
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 0.1em;
+    }
+    .pricing-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.625rem;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 0.9375rem 1.5rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s;
+      border: 2px solid transparent;
+      text-align: center;
+    }
+    .pricing-cta-dark {
+      background: var(--ink);
+      color: var(--cream);
+      border-color: var(--ink);
+    }
+    .pricing-cta-dark:hover { background: var(--accent); border-color: var(--accent); }
+    .pricing-cta-accent {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .pricing-cta-accent:hover { background: #E05A35; border-color: #E05A35; }
+    .pricing-cta-outline {
+      background: transparent;
+      color: var(--ink);
+      border-color: rgba(17,17,16,0.2);
+    }
+    .pricing-cta-outline:hover { border-color: var(--ink); }
+    @media (max-width: 1024px) {
+      .pricing-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+      .pricing-card.featured { transform: none; }
+      .pricing-card.featured:hover { transform: translateY(-4px); }
+    }
+    @media (max-width: 768px) {
+      .pricing { padding: 4rem 1.5rem; }
+    }
+
+    /* ── Scroll Reveal ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .reveal.in-view { opacity: 1; transform: none; }
+    .reveal-d1 { transition-delay: 0.1s; }
+    .reveal-d2 { transition-delay: 0.2s; }
+    .reveal-d3 { transition-delay: 0.3s; }
+    .reveal-d4 { transition-delay: 0.4s; }
+
+    /* ── Responsive ── */
+    @media (max-width: 1024px) {
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      nav { top: 0.75rem; left: 0.75rem; right: 0.75rem; }
+      .nav-links { display: none; }
+      body { cursor: auto; }
+      .cursor, .cursor-ring { display: none; }
+
+      .hero { grid-template-columns: 1fr; min-height: auto; padding: 6rem 1.5rem 3rem; }
+      .hero-right { display: none; }
+      .hero-left { padding: 0; }
+
+      .services { padding: 4rem 1.5rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .service-card { border-right: none; border-bottom: 1px solid rgba(17,17,16,0.12); }
+      .service-card:last-child { border-bottom: none; }
+
+      .portfolio { padding: 4rem 1.5rem; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .p-item:nth-child(n) { grid-column: span 1; }
+      .p-item .p-thumb { aspect-ratio: 4/3 !important; }
+
+      .stats { grid-template-columns: 1fr 1fr; }
+      .stat-item:nth-child(2n) { border-right: none; }
+      .stat-item { padding: 3rem 1.5rem; }
+
+      .about { grid-template-columns: 1fr; padding: 4rem 1.5rem; }
+      .about-visual { display: none; }
+
+      .process { padding: 4rem 1.5rem; }
+      .process-grid { grid-template-columns: 1fr 1fr; }
+      .process-grid::after { display: none; }
+
+      .testimonial { grid-template-columns: 1fr; padding: 4rem 1.5rem; }
+      .t-right { border-left: none; padding-left: 0; border-top: 1px solid rgba(17,17,16,0.1); padding-top: 2rem; }
+
+      .cta { padding: 6rem 1.5rem; }
+      .section-header { flex-direction: column; align-items: flex-start; }
+
+      footer { padding: 3rem 1.5rem 2rem; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 480px) {
+      .stats { grid-template-columns: 1fr; }
+      .stat-item { border-right: none !important; }
+      .process-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+    }
+
+    /* ── Reduced Motion ── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+<!-- ── Navigation ── -->
+<nav role="navigation" aria-label="Hauptnavigation">
+  <a href="#" class="nav-logo" aria-label="Formspiel – Zur Startseite">Formspiel</a>
+  <ul class="nav-links" role="list">
+    <li><a href="#leistungen">Leistungen</a></li>
+    <li><a href="#arbeiten">Arbeiten</a></li>
+    <li><a href="#studio">Studio</a></li>
+    <li><a href="#prozess">Prozess</a></li>
+    <li><a href="#preise">Preise</a></li>
+  </ul>
+  <a href="#kontakt" class="nav-cta">Projekt starten</a>
+</nav>
+
+<!-- ── Hero ── -->
+<section class="hero" aria-label="Hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow reveal">Designagentur — Berlin</div>
+    <h1 class="hero-headline reveal reveal-d1">
+      Form<br>trifft<br><em>Spiel.</em>
+    </h1>
+    <p class="hero-sub reveal reveal-d2">
+      Wir gestalten Identitäten, die bleiben. Logos, Websites und Branding für Unternehmen, die mehr wollen als das Übliche.
+    </p>
+    <div class="hero-actions reveal reveal-d3">
+      <a href="#arbeiten" class="btn-primary">
+        <span>Unsere Arbeiten</span>
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+          <path d="M2.5 7.5H12.5M12.5 7.5L8.5 3.5M12.5 7.5L8.5 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <a href="#kontakt" class="btn-ghost">
+        Gespräch vereinbaren
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true">
+          <path d="M1.5 6.5H11.5M11.5 6.5L7.5 2.5M11.5 6.5L7.5 10.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-right" aria-hidden="true">
+    <div class="hero-bg-letter">F</div>
+    <div class="hero-shape-circle"></div>
+    <div class="hero-shape-rect"></div>
+    <div class="hero-shape-square"></div>
+  </div>
+</section>
+
+<!-- ── Marquee ── -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">Logodesign</span>
+    <span class="marquee-item">Markenidentität</span>
+    <span class="marquee-item">Webdesign</span>
+    <span class="marquee-item">Corporate Design</span>
+    <span class="marquee-item">Brand Strategy</span>
+    <span class="marquee-item">Visual Identity</span>
+    <span class="marquee-item">Logodesign</span>
+    <span class="marquee-item">Markenidentität</span>
+    <span class="marquee-item">Webdesign</span>
+    <span class="marquee-item">Corporate Design</span>
+    <span class="marquee-item">Brand Strategy</span>
+    <span class="marquee-item">Visual Identity</span>
+  </div>
+</div>
+
+<!-- ── Services ── -->
+<section class="services" id="leistungen">
+  <div class="section-header">
+    <div>
+      <span class="section-label reveal">Was wir machen</span>
+      <h2 class="section-title reveal reveal-d1">Unsere<br>Leistungen</h2>
+    </div>
+    <p class="section-desc reveal reveal-d2">Drei Disziplinen. Ein Ziel: Eine Markenidentität, die dein Unternehmen unverwechselbar macht.</p>
+  </div>
+
+  <div class="services-grid">
+    <!-- Logodesign -->
+    <article class="service-card reveal">
+      <span class="service-num">01</span>
+      <div class="service-icon-wrap" aria-hidden="true">
+        <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="9" stroke="#CF4A25" stroke-width="1.75"/>
+          <path d="M22 7V4M22 40V37M37 22h3M4 22h3" stroke="#111110" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M32.5 11.5l2.1-2.1M9.4 34.6l2.1-2.1M32.5 32.5l2.1 2.1M9.4 9.4l2.1 2.1" stroke="#111110" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3 class="service-name">Logo&shy;design</h3>
+      <p class="service-text">Ein Logo ist mehr als ein Bild – es ist das Gesicht deiner Marke. Wir entwickeln Logos, die Charakter haben, skalieren und auf jedem Medium überzeugen.</p>
+      <a href="#kontakt" class="service-link">
+        Mehr erfahren
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true">
+          <path d="M1.5 6.5H11.5M11.5 6.5L7.5 2.5M11.5 6.5L7.5 10.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+        </svg>
+      </a>
+    </article>
+
+    <!-- Webdesign -->
+    <article class="service-card reveal reveal-d1">
+      <span class="service-num">02</span>
+      <div class="service-icon-wrap" aria-hidden="true">
+        <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="3" y="7" width="38" height="30" rx="1.5" stroke="#111110" stroke-width="1.75"/>
+          <path d="M3 15h38" stroke="#111110" stroke-width="1.5"/>
+          <circle cx="9" cy="11" r="1.5" fill="#CF4A25"/>
+          <circle cx="15" cy="11" r="1.5" fill="#111110" fill-opacity="0.25"/>
+          <circle cx="21" cy="11" r="1.5" fill="#111110" fill-opacity="0.25"/>
+          <path d="M11 25h8M11 30h18M22 25h11" stroke="#111110" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3 class="service-name">Web&shy;design</h3>
+      <p class="service-text">Websites, die nicht nur schön aussehen, sondern auch konvertieren. Performance, UX und Ästhetik – in perfekter Balance gestaltet.</p>
+      <a href="#kontakt" class="service-link">
+        Mehr erfahren
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true">
+          <path d="M1.5 6.5H11.5M11.5 6.5L7.5 2.5M11.5 6.5L7.5 10.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+        </svg>
+      </a>
+    </article>
+
+    <!-- Branding -->
+    <article class="service-card reveal reveal-d2">
+      <span class="service-num">03</span>
+      <div class="service-icon-wrap" aria-hidden="true">
+        <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M7 34L18 10L29 34" stroke="#111110" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M11 26h14" stroke="#CF4A25" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="35" cy="19" r="7" stroke="#111110" stroke-width="1.75"/>
+        </svg>
+      </div>
+      <h3 class="service-name">Brand&shy;ing</h3>
+      <p class="service-text">Von der Strategie bis zur Umsetzung: Wir entwickeln ganzheitliche Markenidentitäten mit Farben, Typografie und einem System, das mit dir wächst.</p>
+      <a href="#kontakt" class="service-link">
+        Mehr erfahren
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true">
+          <path d="M1.5 6.5H11.5M11.5 6.5L7.5 2.5M11.5 6.5L7.5 10.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+        </svg>
+      </a>
+    </article>
+  </div>
+</section>
+
+<!-- ── Portfolio ── -->
+<section class="portfolio" id="arbeiten">
+  <div class="section-header">
+    <div>
+      <span class="section-label reveal">Ausgewählte Projekte</span>
+      <h2 class="section-title reveal reveal-d1">Unsere<br>Arbeiten</h2>
+    </div>
+    <p class="section-desc reveal reveal-d2">Jedes Projekt ist eine neue Geschichte. Hier sind einige, die wir besonders lieben.</p>
+  </div>
+
+  <div class="portfolio-grid">
+    <div class="p-item reveal">
+      <div class="p-thumb c1" role="img" aria-label="Projekt: Arktis Kaffee">A</div>
+      <div class="p-overlay" aria-hidden="true">
+        <p class="p-cat">Branding &amp; Logodesign</p>
+        <h3 class="p-title">Arktis Kaffee</h3>
+      </div>
+    </div>
+    <div class="p-item reveal reveal-d1">
+      <div class="p-thumb c2" role="img" aria-label="Projekt: Natura Cosmetics">N</div>
+      <div class="p-overlay" aria-hidden="true">
+        <p class="p-cat">Webdesign</p>
+        <h3 class="p-title">Natura Cosmetics</h3>
+      </div>
+    </div>
+    <div class="p-item reveal reveal-d2">
+      <div class="p-thumb c3" role="img" aria-label="Projekt: Volta Studios">V</div>
+      <div class="p-overlay" aria-hidden="true">
+        <p class="p-cat">Corporate Design</p>
+        <h3 class="p-title">Volta Studios</h3>
+      </div>
+    </div>
+    <div class="p-item reveal reveal-d3">
+      <div class="p-thumb c4" role="img" aria-label="Projekt: Merkur Manufaktur">M</div>
+      <div class="p-overlay" aria-hidden="true">
+        <p class="p-cat">Logo &amp; Branding</p>
+        <h3 class="p-title">Merkur Manufaktur</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Stats ── -->
+<div class="stats" aria-label="Unsere Zahlen">
+  <div class="stat-item reveal">
+    <div class="stat-num">84<sup>+</sup></div>
+    <div class="stat-label">Projekte</div>
+  </div>
+  <div class="stat-item reveal reveal-d1">
+    <div class="stat-num">62<sup>+</sup></div>
+    <div class="stat-label">Zufriedene Kunden</div>
+  </div>
+  <div class="stat-item reveal reveal-d2">
+    <div class="stat-num">7<sup>+</sup></div>
+    <div class="stat-label">Jahre Erfahrung</div>
+  </div>
+  <div class="stat-item reveal reveal-d3">
+    <div class="stat-num">3<sup>×</sup></div>
+    <div class="stat-label">Ausgezeichnet</div>
+  </div>
+</div>
+
+<!-- ── About ── -->
+<section class="about" id="studio">
+  <div class="about-visual reveal" aria-hidden="true">
+    <div class="about-main-img">
+      <svg viewBox="0 0 280 380" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+        <rect x="30" y="50" width="140" height="200" fill="#1C1B19"/>
+        <circle cx="170" cy="115" r="58" fill="#CF4A25" opacity="0.92"/>
+        <rect x="70" y="270" width="160" height="70" fill="#C8B89A" opacity="0.35"/>
+        <line x1="30" y1="30" x2="250" y2="30" stroke="#1C1B19" stroke-width="1.5" opacity="0.4"/>
+        <circle cx="70" cy="50" r="3.5" fill="#CF4A25"/>
+        <text x="30" y="370" font-family="Fraunces, serif" font-size="52" font-weight="900" fill="#1C1B19" opacity="0.06">F</text>
+      </svg>
+    </div>
+    <div class="about-accent-block"></div>
+    <div class="about-year-badge">Seit 2017</div>
+  </div>
+
+  <div class="about-content">
+    <span class="section-label reveal">Über uns</span>
+    <h2 class="section-title reveal reveal-d1">Design mit<br>Haltung.</h2>
+    <blockquote class="about-quote reveal reveal-d2">
+      Gutes Design entsteht aus dem tiefen Verstehen – von Menschen, von Märkten, von Geschichten.
+    </blockquote>
+    <p class="about-text reveal reveal-d2">
+      Formspiel ist eine unabhängige Designagentur aus Berlin. Wir glauben, dass starke Marken aus Klarheit entstehen: klare Werte, klare Sprache, klares Bild.
+    </p>
+    <p class="about-text reveal reveal-d3">
+      Unser fokussiertes Team arbeitet eng mit Gründern und Unternehmen zusammen, um Identitäten zu schaffen, die authentisch, zeitlos und wirkungsvoll sind.
+    </p>
+    <a href="#kontakt" class="btn-primary reveal reveal-d4" style="margin-top:1.25rem; display:inline-flex; width:fit-content;">
+      <span>Uns kennenlernen</span>
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+        <path d="M2.5 7.5H12.5M12.5 7.5L8.5 3.5M12.5 7.5L8.5 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </div>
+</section>
+
+<!-- ── Process ── -->
+<section class="process" id="prozess">
+  <div class="section-header" style="margin-bottom:0">
+    <div>
+      <span class="section-label reveal">Wie wir arbeiten</span>
+      <h2 class="section-title reveal reveal-d1">Unser Prozess</h2>
+    </div>
+    <p class="section-desc reveal reveal-d2">Von der ersten Idee bis zur fertigen Marke – transparent, strukturiert und immer nah an dir.</p>
+  </div>
+
+  <div class="process-grid">
+    <div class="process-step reveal">
+      <div class="process-dot" aria-hidden="true"></div>
+      <div class="process-step-num" aria-hidden="true">01</div>
+      <h3 class="process-step-name">Entdecken</h3>
+      <p class="process-step-text">Wir lernen dein Unternehmen kennen – deine Ziele, deine Zielgruppe und dein Marktumfeld.</p>
+    </div>
+    <div class="process-step reveal reveal-d1">
+      <div class="process-dot" aria-hidden="true"></div>
+      <div class="process-step-num" aria-hidden="true">02</div>
+      <h3 class="process-step-name">Konzept</h3>
+      <p class="process-step-text">Auf Basis unserer Recherche entwickeln wir ein strategisches Designkonzept, das wirklich passt.</p>
+    </div>
+    <div class="process-step reveal reveal-d2">
+      <div class="process-dot" aria-hidden="true"></div>
+      <div class="process-step-num" aria-hidden="true">03</div>
+      <h3 class="process-step-name">Gestalten</h3>
+      <p class="process-step-text">Wir verfeinern in enger Abstimmung mit dir, bis jedes Detail stimmt und die Marke stimmt.</p>
+    </div>
+    <div class="process-step reveal reveal-d3">
+      <div class="process-dot" aria-hidden="true"></div>
+      <div class="process-step-num" aria-hidden="true">04</div>
+      <h3 class="process-step-name">Übergabe</h3>
+      <p class="process-step-text">Alle Dateien, Richtlinien und das Wissen, deine Marke eigenständig und souverän weiterzuführen.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── Pricing ── -->
+<section class="pricing" id="preise">
+  <div class="pricing-header">
+    <span class="section-label reveal">Transparente Preise</span>
+    <h2 class="section-title reveal reveal-d1">Was kostet<br>gutes Design?</h2>
+    <p class="section-sub reveal reveal-d2">Drei klare Pakete – keine versteckten Kosten. Wähle das Paket, das zu deinem Vorhaben passt.</p>
+  </div>
+
+  <div class="pricing-grid">
+
+    <!-- Logo -->
+    <div class="pricing-card reveal">
+      <div class="pricing-name">Logo</div>
+      <p class="pricing-desc">Dein Markenzeichen – präzise entwickelt, vielseitig einsetzbar.</p>
+      <div class="pricing-price"><sup>ab</sup>890<sup style="font-size:1.25rem;vertical-align:super;margin-left:0.2em;">€</sup></div>
+      <div class="pricing-from">einmalig · zzgl. MwSt.</div>
+      <div class="pricing-divider"></div>
+      <ul class="pricing-features">
+        <li class="pricing-feature">
+          <svg class="pricing-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5 6.5-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          3 eigenständige Logokonzepte
+        </li>
+        <li class="pricing-feature">
+          <svg class="pricing-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5 6.5-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          2 Überarbeitungsrunden
+        </li>
+        <li class="pricing-feature">
+          <svg class="pricing-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5 6.5-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Alle Dateiformate (SVG, PNG, PDF)
+        </li>
+        <li class="pricing-feature">
+          <svg class="pricing-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5 6.5-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Kompakter Styleguide (Farben, Typo)
+        </li>
+        <li class="pricing-feature">
+          <svg class="pricing-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5 6.5-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Volles Nutzungsrecht
+        </li>
+      </ul>
+      <a href="#kontakt" class="pricing-cta pricing-cta-outline">
+        Anfragen
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M1.5 6.5H11.5M11.5 6.5L7.5 2.5M11.5 6.5L7.5 10.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+
+    <!-- Website – Beliebteste Wahl -->
+    <div class="pricing-card featured reveal reveal-d1">
+      <div class="pricing-badge">Beliebteste Wahl</div>
+      <div class="pricing-name">Website</div>
+      <p class="pricing-desc">Design und Entwicklung aus einer Hand – modern, schnell, konvertierend.</p>
+      <div class="pricing-price"><sup>ab</sup>2.400<sup style="font-size:1.25rem;vertical-align:super;margin-left:0.2em;">€</sup></div>
+      <div class="pricing-from">einmalig · zzgl. MwSt.</div>
+      <div class="pricing-divider"></div>
+      <ul class="pricing-features">
+        <li class="pricing-feature">
+          <svg class="pricing-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5 6.5-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Individuelles UI/UX-Design
+        </li>
+        <li class="pricing-feature">
+          <svg class="pricing-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5 6.5-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Responsive für alle Geräte
+        </li>
+        <li class="pricing-feature">
+          <svg class="pricing-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5 6.5-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          CMS-Integration (eigenständig pflegbar)
+        </li>
+        <li class="pricing-feature">
+          <svg class="pricing-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5 6.5-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          SEO-Grundoptimierung
+        </li>
+        <li class="pricing-feature">
+          <svg class="pricing-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5 6.5-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          3 Monate Support inklusive
+        </li>
+      </ul>
+      <a href="#kontakt" class="pricing-cta pricing-cta-accent">
+        Anfragen
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M1.5 6.5H11.5M11.5 6.5L7.5 2.5M11.5 6.5L7.5 10.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+
+    <!-- Branding -->
+    <div class="pricing-card reveal reveal-d2">
+      <div class="pricing-name">Branding</div>
+      <p class="pricing-desc">Die komplette Markenidentität – von der Strategie bis zum fertigen System.</p>
+      <div class="pricing-price"><sup>ab</sup>3.900<sup style="font-size:1.25rem;vertical-align:super;margin-left:0.2em;">€</sup></div>
+      <div class="pricing-from">einmalig · zzgl. MwSt.</div>
+      <div class="pricing-divider"></div>
+      <ul class="pricing-features">
+        <li class="pricing-feature">
+          <svg class="pricing-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5 6.5-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Alles aus dem Logo-Paket
+        </li>
+        <li class="pricing-feature">
+          <svg class="pricing-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5 6.5-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Alles aus dem Website-Paket
+        </li>
+        <li class="pricing-feature">
+          <svg class="pricing-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5 6.5-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Vollständige Brand Guidelines
+        </li>
+        <li class="pricing-feature">
+          <svg class="pricing-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5 6.5-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Geschäftsausstattung (Visitenkarte, Briefpapier)
+        </li>
+        <li class="pricing-feature">
+          <svg class="pricing-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5 6.5-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Social-Media-Templates
+        </li>
+      </ul>
+      <a href="#kontakt" class="pricing-cta pricing-cta-dark">
+        Anfragen
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M1.5 6.5H11.5M11.5 6.5L7.5 2.5M11.5 6.5L7.5 10.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── Testimonial ── -->
+<div class="testimonial">
+  <div>
+    <p class="t-quote reveal">
+      Formspiel hat unsere Marke von Grund auf neu gedacht. Das Ergebnis ist zeitlos, eigenständig und genau das, was wir gesucht haben.
+    </p>
+    <div class="t-author reveal reveal-d1">
+      <div class="t-avatar" aria-hidden="true">S</div>
+      <div>
+        <div class="t-name">Sarah Kirchmann</div>
+        <div class="t-role">Gründerin, Arktis Kaffee</div>
+      </div>
+    </div>
+  </div>
+  <div class="t-right reveal reveal-d2">
+    <span class="t-tag">Warum Formspiel?</span>
+    <h3 class="t-tagline">Klein genug um zu kümmern. Gut genug um zu liefern.</h3>
+    <p class="t-body">Wir sind kein anonymes Designstudio. Jedes Projekt bekommt unsere volle Aufmerksamkeit – von der Strategie bis zum letzten Pixel.</p>
+    <a href="#kontakt" class="btn-primary" style="display:inline-flex; width:fit-content; margin-top:0.5rem;">
+      <span>Jetzt anfragen</span>
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+        <path d="M2.5 7.5H12.5M12.5 7.5L8.5 3.5M12.5 7.5L8.5 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </div>
+</div>
+
+<!-- ── CTA ── -->
+<section class="cta" id="kontakt">
+  <div class="cta-bg-letter" aria-hidden="true">F</div>
+  <span class="cta-label reveal">Bereit für den nächsten Schritt?</span>
+  <h2 class="cta-headline reveal reveal-d1">
+    Lass uns deine<br><em>Marke bauen.</em>
+  </h2>
+  <p class="cta-body reveal reveal-d2">Wir freuen uns auf dein Projekt. Schreib uns – wir melden uns innerhalb von 24 Stunden.</p>
+  <a href="mailto:hallo@formspiel.de" class="cta-email reveal reveal-d3">
+    hallo@formspiel.de
+    <svg width="17" height="17" viewBox="0 0 17 17" fill="none" aria-hidden="true">
+      <path d="M3 8.5H14M14 8.5L10 4.5M14 8.5L10 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </a>
+</section>
+
+<!-- ── Footer ── -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <span class="footer-brand">Formspiel</span>
+      <p class="footer-tagline">Wir gestalten Identitäten, die bleiben. Für Unternehmen mit Anspruch an sich selbst.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Leistungen</h4>
+      <ul>
+        <li><a href="#leistungen">Logodesign</a></li>
+        <li><a href="#leistungen">Webdesign</a></li>
+        <li><a href="#leistungen">Branding</a></li>
+        <li><a href="#leistungen">Corporate Design</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Studio</h4>
+      <ul>
+        <li><a href="#studio">Über uns</a></li>
+        <li><a href="#arbeiten">Arbeiten</a></li>
+        <li><a href="#prozess">Prozess</a></li>
+        <li><a href="#kontakt">Karriere</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Kontakt</h4>
+      <ul>
+        <li><a href="mailto:hallo@formspiel.de">hallo@formspiel.de</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">Behance</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 Formspiel GmbH — Berlin, Deutschland</span>
+    <span class="footer-copy">Impressum · Datenschutz</span>
+  </div>
+</footer>
+
+<script>
+  // ── Custom Cursor ──
+  const cursor = document.getElementById('cursor');
+  const ring   = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top  = my + 'px';
+  });
+
+  (function animateRing() {
+    rx += (mx - rx) * 0.13;
+    ry += (my - ry) * 0.13;
+    ring.style.left = rx + 'px';
+    ring.style.top  = ry + 'px';
+    requestAnimationFrame(animateRing);
+  })();
+
+  document.querySelectorAll('a, button, .service-card, .p-item').forEach(el => {
+    el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
+    el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
+  });
+
+  // ── Scroll Reveal ──
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in-view'); });
+  }, { threshold: 0.08 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Hero reveals immediately on load
+  window.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.hero .reveal, .hero-eyebrow').forEach((el, i) => {
+      setTimeout(() => el.classList.add('in-view'), 80 + i * 100);
+    });
+  });
+
+  // ── Smooth Scroll ──
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+
+  // ── Nav scroll style ──
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.borderColor = window.scrollY > 60
+      ? 'rgba(17,17,16,0.18)'
+      : 'rgba(17,17,16,0.1)';
+  });
+</script>
+</body>
+</html>
